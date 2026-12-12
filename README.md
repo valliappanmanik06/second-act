@@ -1,12 +1,19 @@
 # Second Act
 
-Private client preview for Alok’s coaching website. Open index.html in a browser. Keep the sequence files alongside the HTML, CSS and JavaScript. No build step or external dependencies are required.
+Open index.html in a browser or host the contents of this directory at the root of a static site. Serve MP4 files with byte-range support. No package installation or build step is needed. The contact form is a preview. The noindex directive is not access control.
 
-The responsive layout uses the original warm lighting. Scroll forward or backward through the story. Navigation links jump to Services, the 10-step framework and About. The contact form is a visual preview and does not submit data.
+## Deployment
 
-## Editing
+Keep all files together. Upload the new media, fonts and licenses first. Then replace index.html, styles.css, story.js and README.md together. The previous sequence-*.js bundles are no longer requested. Keep the previous version in Git history for rollback.
 
-- index.html contains the page copy and form.
-- styles.css controls typography, spacing, buttons and responsive layouts.
-- story.js controls scroll timing, the step descriptions, navigation and canvas rendering.
-- sequence-0.js through sequence-15.js contain the numbered WebP sequences. Keep frame order and counts aligned with story.js.
+## Implementation
+
+- The story uses 16 Full HD H.264 clips for phones and desktop. The first view loads only the poster, page code and fonts. Scrolling loads the current clip and anticipates the next clip.
+- Edit copy in index.html and framework text in story.js. Edit type, controls and spacing in styles.css.
+- Open Props 1.7.23 size tokens are bundled in styles.css. Caveat and Quicksand are served locally. License files accompany the assets.
+- Design references were scrolltide/ai-studio-skill c8f31ea and nextlevelbuilder/ui-ux-pro-max-skill d638695. They are design resources, not production scripts.
+- Tested with axe-core 4.14.1 in Chromium on phone and desktop layouts. Recheck contrast over moving imagery, keyboard and touch behavior manually after edits.
+
+## Deferred performance work
+
+Keep the HD master for comparison. Test an adaptive 1080p desktop and 720p phone version, network-aware prefetching, cache policies and CDN delivery. Targets are 25–35 MB desktop, 10–15 MB phone, initial transfer below 500 KB and opening under two seconds on a defined connection. Check seek latency and visual fidelity against this version before switching.
